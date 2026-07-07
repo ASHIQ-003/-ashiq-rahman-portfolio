@@ -274,7 +274,7 @@ export const certificates = [
     date: "Apr 2026",
     credentialId: "ZfRDw9ryngrwMNpmT",
     category: "Data",
-    verifyUrl: "https://forage-uploads-prod.s3.amazonaws.com/completion-certificates/ZfRDw9ryngrwMNpmT.pdf",
+    verifyUrl: "https://www.theforage.com/certificates/ZfRDw9ryngrwMNpmT",
   },
   {
     id: "forage-quantium",
@@ -283,7 +283,7 @@ export const certificates = [
     date: "Feb 2026",
     credentialId: "4hoMtq2WvpyB4bv99",
     category: "Data",
-    verifyUrl: "https://forage-uploads-prod.s3.amazonaws.com/completion-certificates/4hoMtq2WvpyB4bv99.pdf",
+    verifyUrl: "https://www.theforage.com/certificates/4hoMtq2WvpyB4bv99",
   },
   {
     id: "forage-tata",
@@ -292,7 +292,7 @@ export const certificates = [
     date: "Feb 2026",
     credentialId: "sZAQytLfERb3XcDD5",
     category: "Security",
-    verifyUrl: "https://forage-uploads-prod.s3.amazonaws.com/completion-certificates/sZAQytLfERb3XcDD5.pdf",
+    verifyUrl: "https://www.theforage.com/certificates/sZAQytLfERb3XcDD5",
   },
   {
     id: "forage-deloitte",
@@ -301,7 +301,7 @@ export const certificates = [
     date: "Feb 2026",
     credentialId: "bTxMxJX8oqkXbJcBZ",
     category: "Data",
-    verifyUrl: "https://forage-uploads-prod.s3.amazonaws.com/completion-certificates/bTxMxJX8oqkXbJcBZ.pdf",
+    verifyUrl: "https://www.theforage.com/certificates/bTxMxJX8oqkXbJcBZ",
   },
   {
     id: "forage-mastercard",
@@ -310,7 +310,7 @@ export const certificates = [
     date: "Feb 2026",
     credentialId: "Czgeg2DwdndLthoKj",
     category: "Data",
-    verifyUrl: "https://forage-uploads-prod.s3.amazonaws.com/completion-certificates/Czgeg2DwdndLthoKj.pdf",
+    verifyUrl: "https://www.theforage.com/certificates/Czgeg2DwdndLthoKj",
   },
   // ── Coursera ─────────────────────────────────────────────────
   {
