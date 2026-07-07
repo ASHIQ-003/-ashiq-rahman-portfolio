@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import SplashScreen from "./components/SplashScreen.jsx";
 import Navbar from "./components/Navbar.jsx";
 import Hero from "./components/Hero.jsx";
 import About from "./components/About.jsx";
@@ -6,6 +7,7 @@ import Impact from "./components/Impact.jsx";
 import TechStack from "./components/TechStack.jsx";
 import StartupSection from "./components/StartupSection.jsx";
 import Projects from "./components/Projects.jsx";
+import Certificates from "./components/Certificates.jsx";
 import Experience from "./components/Experience.jsx";
 import Contact from "./components/Contact.jsx";
 import Footer from "./components/Footer.jsx";
@@ -32,25 +34,17 @@ function ScrollProgress() {
 }
 
 export default function App() {
-  const [dark, setDark] = useState(() => {
-    if (typeof window === "undefined") return false;
-    const saved = localStorage.getItem(STORAGE_KEY);
-    if (saved === "dark") return true;
-    if (saved === "light") return false;
-    return window.matchMedia("(prefers-color-scheme: dark)").matches;
-  });
-
   const activeSection = useActiveSection(navSpyIds);
 
   useEffect(() => {
-    document.documentElement.classList.toggle("dark", dark);
-    localStorage.setItem(STORAGE_KEY, dark ? "dark" : "light");
+    document.documentElement.classList.add("dark");
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute("content", dark ? "#0f0e0e" : "#fcfcfb");
-  }, [dark]);
+    if (meta) meta.setAttribute("content", "#0f0e0e");
+  }, []);
 
   return (
     <div className="relative min-h-screen text-ink">
+      <SplashScreen />
       <ScrollProgress />
       <div className="pointer-events-none fixed inset-0 page-radial" aria-hidden />
       <div className="pointer-events-none fixed inset-0 page-grid opacity-[0.65] dark:opacity-40" aria-hidden />
@@ -61,11 +55,7 @@ export default function App() {
         >
           Skip to content
         </a>
-        <Navbar
-          dark={dark}
-          onToggleDark={() => setDark((d) => !d)}
-          activeSection={activeSection}
-        />
+        <Navbar activeSection={activeSection} />
         <main id="main">
           <Hero />
           <About />
@@ -73,6 +63,7 @@ export default function App() {
           <TechStack />
           <StartupSection />
           <Projects />
+          <Certificates />
           <Testimonials />
           <Experience />
           <Contact />

@@ -4,120 +4,97 @@
 
 @layer base {
   :root {
-    /* Pure white background */
     --surface: 255 255 255;
-    /* Barely there off-white for specific contrasts */
     --surface-muted: 250 250 250;
-    /* Deep rich black */
     --ink: 10 10 10;
-    /* Editorial gray */
     --ink-muted: 115 115 115;
     --accent: 28 25 23;
     --accent-hover: 68 64 60;
-    /* Hairline borders */
     --border: 235 235 235;
-    /* Brand accents (used sparingly) */
     --brand: 13 116 110;
     --brand-hover: 15 133 126;
     --brand-fg: 255 255 255;
-    --brand-muted: 245 252 251;
     scroll-behavior: smooth;
   }
 
   .dark {
-    --surface: 10 10 10;
-    --surface-muted: 24 24 27;
-    --ink: 250 250 250;
+    /* Matte Black Base */
+    --surface: 5 5 5;
+    --surface-muted: 15 15 17;
+    /* Soft white typography */
+    --ink: 245 245 245;
     --ink-muted: 161 161 170;
     --accent: 228 228 231;
     --accent-hover: 255 255 255;
+    /* Ultra-subtle borders */
     --border: 39 39 42;
-    --brand: 45 212 191;
+    /* QueueFree Teal/Cyan */
+    --brand: 0 210 200;
     --brand-hover: 94 234 212;
     --brand-fg: 10 10 10;
-    --brand-muted: 15 118 110;
   }
 
   body {
     @apply bg-surface font-sans text-ink antialiased tracking-tight;
   }
-
-  ::selection {
-    @apply bg-ink text-surface;
-  }
-
-  :focus-visible {
-    @apply outline-none ring-1 ring-ink ring-offset-2 ring-offset-surface;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
-  .reveal {
-    opacity: 1 !important;
-    transform: none !important;
-  }
 }
 
 @layer components {
-  /* Editorial section labels */
   .section-label {
     @apply text-[11px] font-bold uppercase tracking-[0.2em] text-ink-muted;
   }
 
-  /* Sleek, no-shadow buttons */
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-full bg-ink px-6 py-2.5 text-sm font-medium tracking-wide text-surface transition-transform duration-300 hover:scale-[1.02] active:scale-[0.98];
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-ink px-6 py-2.5 text-sm font-semibold tracking-wide text-surface shadow-md transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] ring-1 ring-white/10;
   }
 
-  .btn-secondary {
-    @apply inline-flex items-center justify-center gap-2 rounded-full border border-border bg-transparent px-6 py-2.5 text-sm font-medium tracking-wide text-ink transition-colors duration-300 hover:bg-surface-muted active:scale-[0.98];
-  }
-
-  .btn-ghost {
-    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium text-ink-muted transition-colors duration-300 hover:text-ink;
+  /* Frosted Glass Cards (The CTO Look) */
+  .glass-card {
+    @apply relative overflow-hidden rounded-2xl border border-white/5 bg-surface/5 backdrop-blur-sm shadow-xl ring-1 ring-inset ring-white/5 transition-all duration-300;
   }
 }
 
 @layer utilities {
   .font-display {
-    font-family: 'Source Serif 4', Georgia, serif;
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    letter-spacing: -0.02em;
   }
 
-  .reveal {
-    opacity: 0;
-    transform: translateY(10px);
-    transition:
-      opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
-      transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  .font-brutalist {
+    font-family: 'Anton', sans-serif;
+    letter-spacing: 0.05em;
   }
 
-  .reveal.visible {
-    opacity: 1;
-    transform: translateY(0);
+  .animate-float-subtle {
+    animation: floatSubtle 6s ease-in-out infinite;
   }
 
-  .animate-delay-fix {
+  .animate-cinematic-in {
+    animation: cinematicIn 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     opacity: 0;
   }
 
-  .typewriter-cursor {
-    display: inline-block;
-    margin-left: 1px;
-    font-weight: 300;
-    animation: blink 1s step-end infinite;
-    color: rgb(var(--brand));
-  }
+  .animate-delay-100 { animation-delay: 100ms; }
+  .animate-delay-200 { animation-delay: 200ms; }
+  .animate-delay-300 { animation-delay: 300ms; }
+  .animate-delay-400 { animation-delay: 400ms; }
+  .animate-delay-500 { animation-delay: 500ms; }
 }
 
-@keyframes blink {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0; }
+@keyframes floatSubtle {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-10px) rotate(0.5deg); }
+}
+
+@keyframes cinematicIn {
+  0% {
+    opacity: 0;
+    transform: translateY(20px) scale(0.98);
+    filter: blur(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
 }
