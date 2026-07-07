@@ -396,6 +396,25 @@ export const certificates = [
     category: "Other",
     verifyUrl: "https://www.canva.com/certifications/verify/4e433b",
   },
+  // ── HP LIFE ───────────────────────────────────────────────────
+  {
+    id: "hplife-critical-thinking",
+    title: "Critical Thinking in the AI Era",
+    issuer: "HP LIFE",
+    date: "Feb 2026",
+    credentialId: "f9d1f5a7-beb5-4de9-a95d-fbe2660975d1",
+    category: "AI/ML",
+    verifyUrl: "https://www.life-global.org/certificate/f9d1f5a7-beb5-4de9-a95d-fbe2660975d1",
+  },
+  {
+    id: "hplife-networking",
+    title: "Professional Networking for Career Growth",
+    issuer: "HP LIFE",
+    date: "Feb 2026",
+    credentialId: "fed9c449-418f-446d-a7e9-8c0be1c25bf4",
+    category: "Other",
+    verifyUrl: "https://www.life-global.org/certificate/fed9c449-418f-446d-a7e9-8c0be1c25bf4",
+  },
 ];
 
 export const navLinks = [
