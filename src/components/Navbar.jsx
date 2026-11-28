@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import { navLinks, site } from "../content";
-import { IconArrowUpRight } from "./icons.jsx";
 
 export default function Navbar({ dark, onToggleDark, activeSection }) {
   const [scrolled, setScrolled] = useState(false);
@@ -31,7 +30,7 @@ export default function Navbar({ dark, onToggleDark, activeSection }) {
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
         <a
           href="#top"
-          className="group flex flex-shrink-0 items-center gap-3.5 text-sm font-semibold tracking-tight text-ink transition-opacity hover:opacity-90"
+          className="group flex flex-shrink-0 items-center gap-3 text-sm font-semibold tracking-tight text-ink transition-opacity hover:opacity-90"
         >
           <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand text-xs font-bold text-brand-fg shadow-sm ring-1 ring-ink/5">
             AR
@@ -40,55 +39,31 @@ export default function Navbar({ dark, onToggleDark, activeSection }) {
             {site.name.split(" ")[0]}
             <span className="font-medium text-ink-muted">{" Rahman"}</span>
           </span>
-          <span className="hidden items-center gap-2 sm:flex">
-            <span className="text-border/60 text-xs">·</span>
-            <span className="rounded-md bg-teal-500/10 px-2 py-0.5 text-xs font-bold tracking-wide text-teal-600 dark:text-teal-400">
-              QueueFree
-            </span>
-          </span>
         </a>
+
         <nav className="hidden items-center gap-0.5 md:flex" aria-label="Primary">
-          {navLinks.map((l) => {
-            const active = activeSection === l.id;
+          {navLinks.map((link) => {
+            const active = activeSection === link.id;
             return (
               <a
-                key={l.href}
-                href={l.href}
+                key={link.href}
+                href={link.href}
                 className={`rounded-lg px-3 py-2 text-sm transition-colors ${
                   active
                     ? "bg-brand/10 font-semibold text-brand ring-1 ring-brand/20"
                     : "text-ink-muted hover:bg-surface-muted hover:text-ink"
                 }`}
               >
-                {l.label}
+                {link.label}
               </a>
             );
           })}
         </nav>
+
         <div className="flex items-center gap-2">
-          {/* QueueFree CTA — replaces Download CV */}
-          <a
-            href={site.links.startup}
-            target="_blank"
-            rel="noreferrer"
-            className="btn-cv hidden items-center gap-1.5 px-4 py-2 text-xs sm:inline-flex sm:text-sm"
-          >
-            QueueFree
-            <IconArrowUpRight className="h-3.5 w-3.5 opacity-80" />
+          <a href="#contact" className="btn-primary hidden px-4 py-2 text-xs sm:inline-flex sm:text-sm">
+            Get in touch
           </a>
-          <kbd
-            className="hidden cursor-pointer select-none items-center gap-1 rounded-lg border border-border bg-surface-muted px-2 py-1.5 text-[11px] font-semibold text-ink-muted transition-colors hover:border-brand/40 hover:text-brand md:flex"
-            title="Command palette (Ctrl+K)"
-            onClick={() => {
-              const event = new KeyboardEvent("keydown", { key: "k", ctrlKey: true, bubbles: true });
-              window.dispatchEvent(event);
-            }}
-          >
-            <svg className="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
-              <path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-            </svg>
-            ⌘K
-          </kbd>
           <button
             type="button"
             onClick={onToggleDark}
@@ -99,7 +74,7 @@ export default function Navbar({ dark, onToggleDark, activeSection }) {
             {dark ? (
               <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                 <circle cx="12" cy="12" r="5" />
-                <path strokeLinecap="round" d="M12 2v2M12 20v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M2 12h2M20 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" />
+                <path strokeLinecap="round" d="M12 2v2M12 20v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M2 12h2M20 12h2M4.22 19.78l1.42-1.42M18.36 5.64l-1.42-1.42" />
               </svg>
             ) : (
               <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
@@ -113,7 +88,7 @@ export default function Navbar({ dark, onToggleDark, activeSection }) {
             aria-expanded={menuOpen}
             aria-controls="mobile-nav"
             aria-label={menuOpen ? "Close menu" : "Open menu"}
-            onClick={() => setMenuOpen((o) => !o)}
+            onClick={() => setMenuOpen((open) => !open)}
           >
             {menuOpen ? (
               <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -127,34 +102,25 @@ export default function Navbar({ dark, onToggleDark, activeSection }) {
           </button>
         </div>
       </div>
+
       {menuOpen && (
         <div id="mobile-nav" className="border-t border-border bg-surface/95 px-4 py-4 backdrop-blur-lg md:hidden">
           <div className="flex flex-col gap-0.5">
-            {navLinks.map((l) => {
-              const active = activeSection === l.id;
+            {navLinks.map((link) => {
+              const active = activeSection === link.id;
               return (
                 <a
-                  key={l.href}
-                  href={l.href}
+                  key={link.href}
+                  href={link.href}
                   onClick={() => setMenuOpen(false)}
                   className={`rounded-lg px-3 py-2.5 text-sm ${
                     active ? "bg-brand/10 font-semibold text-brand" : "text-ink-muted hover:bg-surface-muted"
                   }`}
                 >
-                  {l.label}
+                  {link.label}
                 </a>
               );
             })}
-            <a
-              href={site.links.startup}
-              target="_blank"
-              rel="noreferrer"
-              onClick={() => setMenuOpen(false)}
-              className="mt-1 flex items-center gap-1.5 rounded-lg px-3 py-2.5 text-sm font-semibold text-brand hover:bg-surface-muted"
-            >
-              QueueFree
-              <IconArrowUpRight className="h-3.5 w-3.5 opacity-80" />
-            </a>
           </div>
         </div>
       )}
