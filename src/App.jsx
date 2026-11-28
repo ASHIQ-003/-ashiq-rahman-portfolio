@@ -1,18 +1,16 @@
-import { useEffect, useState } from "react";
-import SplashScreen from "./components/SplashScreen.jsx";
+﻿import { useEffect, useState } from "react";
 import Navbar from "./components/Navbar.jsx";
 import Hero from "./components/Hero.jsx";
+import StartupSection from "./components/StartupSection.jsx";
+import Projects from "./components/Projects.jsx";
 import About from "./components/About.jsx";
 import Impact from "./components/Impact.jsx";
 import TechStack from "./components/TechStack.jsx";
-import StartupSection from "./components/StartupSection.jsx";
-import Projects from "./components/Projects.jsx";
-import Certificates from "./components/Certificates.jsx";
 import Experience from "./components/Experience.jsx";
+import Certificates from "./components/Certificates.jsx";
 import Contact from "./components/Contact.jsx";
 import Footer from "./components/Footer.jsx";
 import CommandPalette from "./components/CommandPalette.jsx";
-import Testimonials from "./components/Testimonials.jsx";
 import { navSpyIds } from "./content.js";
 import { useActiveSection } from "./hooks/useActiveSection.js";
 
@@ -34,20 +32,28 @@ function ScrollProgress() {
 }
 
 export default function App() {
+  const [dark, setDark] = useState(() => {
+    if (typeof window === "undefined") return true;
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved === "light") return false;
+    if (saved === "dark") return true;
+    return true;
+  });
+
   const activeSection = useActiveSection(navSpyIds);
 
   useEffect(() => {
-    document.documentElement.classList.add("dark");
+    document.documentElement.classList.toggle("dark", dark);
+    localStorage.setItem(STORAGE_KEY, dark ? "dark" : "light");
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute("content", "#0f0e0e");
-  }, []);
+    if (meta) meta.setAttribute("content", dark ? "#0a0a0b" : "#fcfcfb");
+  }, [dark]);
 
   return (
     <div className="relative min-h-screen text-ink">
-      <SplashScreen />
       <ScrollProgress />
       <div className="pointer-events-none fixed inset-0 page-radial" aria-hidden />
-      <div className="pointer-events-none fixed inset-0 page-grid opacity-[0.65] dark:opacity-40" aria-hidden />
+      <div className="pointer-events-none fixed inset-0 page-grid opacity-40 dark:opacity-30" aria-hidden />
       <div className="relative">
         <a
           href="#main"
@@ -55,17 +61,20 @@ export default function App() {
         >
           Skip to content
         </a>
-        <Navbar activeSection={activeSection} />
+        <Navbar
+          dark={dark}
+          onToggleDark={() => setDark((d) => !d)}
+          activeSection={activeSection}
+        />
         <main id="main">
           <Hero />
+          <StartupSection />
+          <Projects />
           <About />
           <Impact />
           <TechStack />
-          <StartupSection />
-          <Projects />
-          <Certificates />
-          <Testimonials />
           <Experience />
+          <Certificates />
           <Contact />
         </main>
         <Footer />

@@ -1,235 +1,374 @@
 ﻿import Section from "./Section";
-import { projects } from "../content";
+import { projects, turbofanCaseStudy } from "../content";
 import { IconArrowUpRight } from "./icons.jsx";
 
-const statusConfig = {
-  live: { label: "Live", color: "bg-[#27c93f]/10 text-[#27c93f] border-[#27c93f]/20" },
-  "in-progress": { label: "In Progress", color: "bg-brand/10 text-brand border-brand/20" },
-  archived: { label: "Archived", color: "bg-white/5 text-ink-muted border-white/10" },
-};
-
-export default function Projects() {
-  const featured = projects.find((p) => p.featured);
-  const rest = projects.filter((p) => !p.featured);
+function TurbofanCaseStudy() {
+  const cs = turbofanCaseStudy;
 
   return (
-    <Section id="projects" className="border-t border-border/50 pt-32 pb-24">
+    <article className="editorial-card mb-16 p-6 sm:p-10">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-brand">
+          {cs.category}
+        </span>
+        <span className="rounded-full border border-brand/30 bg-brand/10 px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-wider text-brand">
+          {cs.status}
+        </span>
+      </div>
 
-      {/* Header */}
-      <div className="flex flex-col items-center text-center gap-4 mb-24 max-w-3xl mx-auto">
-        <div className="inline-flex items-center gap-3 px-4 py-2 rounded-full bg-surface-muted/50 border border-white/5">
-          <svg className="animate-[spin_4s_linear_infinite]" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 25 29" width="16" fill="none">
-            <circle cx="12.5" cy="5" r="4" fill="#1f1f22" />
-            <circle cx="4" cy="12" r="4" fill="#1f1f22" />
-            <circle cx="21" cy="12" r="4" fill="#1f1f22" />
-            <circle cx="7" cy="22" r="4" fill="#1f1f22" />
-            <circle cx="18" cy="22" r="4" fill="#1f1f22" />
-            <circle cx="12.5" cy="14" r="4" fill="#00d2c8" />
-          </svg>
-          <span className="text-xs font-semibold uppercase tracking-widest text-ink-muted">Engineering Work</span>
+      <h3 className="mt-4 font-display text-2xl font-medium leading-tight tracking-tight text-ink sm:text-3xl">
+        {cs.title}
+      </h3>
+
+      <p className="mt-3 rounded-xl border border-border bg-surface-muted/60 px-4 py-3 text-xs leading-relaxed text-ink-muted">
+        <span className="font-semibold text-ink">Scope note: </span>
+        {cs.scopeNote}
+      </p>
+
+      <div className="mt-6 grid gap-6 lg:grid-cols-2">
+        <div>
+          <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-ink-muted">
+            Problem
+          </p>
+          <p className="mt-2 text-sm leading-relaxed text-ink/90">{cs.problem}</p>
         </div>
-        <h2 className="font-brutalist text-5xl sm:text-6xl tracking-wide uppercase text-ink mt-6">
-          Selected Projects
-        </h2>
-        <p className="text-lg text-ink-muted mt-4 max-w-xl">
-          Real systems I've built, deployed, and learned from — including ongoing ML research.
+        <div>
+          <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-ink-muted">
+            Anti-leakage protocol
+          </p>
+          <p className="mt-2 text-sm leading-relaxed text-ink/90">{cs.approach}</p>
+        </div>
+      </div>
+
+      {/* Pipeline Steps */}
+      <div className="mt-8">
+        <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-ink-muted">
+          Pipeline architecture
+        </p>
+        <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+          {cs.pipelineSteps.map((step, i) => (
+            <div
+              key={step.title}
+              className="rounded-xl border border-border bg-surface-muted/40 p-3.5"
+            >
+              <span className="font-mono text-[10px] font-semibold text-brand">
+                0{i + 1}
+              </span>
+              <p className="mt-1 text-xs font-semibold text-ink">{step.title}</p>
+              <p className="mt-1 text-[11px] leading-snug text-ink-muted">{step.desc}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* FD001 Benchmark Table */}
+      <div className="mt-8">
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-ink-muted">
+            Audited FD001 benchmarks (OOF N=100 truncated draws)
+          </p>
+          <span className="font-mono text-[10px] text-ink-muted">
+            Lower RMSE / MAE / PHM08 S₁₀₀ is better
+          </span>
+        </div>
+        <div className="mt-3 overflow-x-auto rounded-xl border border-border">
+          <table className="w-full min-w-[600px] border-collapse text-left text-xs">
+            <thead>
+              <tr className="border-b border-border bg-surface-muted/70 font-mono text-[10px] uppercase tracking-wider text-ink-muted">
+                <th className="px-4 py-3 font-semibold">Model</th>
+                <th className="px-4 py-3 font-semibold">RMSE</th>
+                <th className="px-4 py-3 font-semibold">MAE</th>
+                <th className="px-4 py-3 font-semibold">R²</th>
+                <th className="px-4 py-3 font-semibold">PHM08 S₁₀₀</th>
+                <th className="px-4 py-3 font-semibold">Bias</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-border/70">
+              {cs.fd001Benchmarks.map((row) => (
+                <tr
+                  key={row.model}
+                  className={
+                    row.highlight
+                      ? "bg-brand/10 font-medium text-ink"
+                      : "bg-surface/40 text-ink-muted"
+                  }
+                >
+                  <td className="px-4 py-2.5 font-mono text-[11px] text-ink">
+                    {row.model}
+                  </td>
+                  <td className="px-4 py-2.5 font-mono">
+                    {row.rmse.toFixed(2)} ± {row.rmseStd.toFixed(2)}
+                  </td>
+                  <td className="px-4 py-2.5 font-mono">{row.mae.toFixed(2)}</td>
+                  <td className="px-4 py-2.5 font-mono">{row.r2.toFixed(3)}</td>
+                  <td className="px-4 py-2.5 font-mono">{row.phmS100.toFixed(1)}</td>
+                  <td className="px-4 py-2.5 font-mono">{row.bias}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      {/* FD003 Summary + Lifecycle Buckets */}
+      <div className="mt-8 grid gap-6 lg:grid-cols-[0.9fr_1.1fr]">
+        <div className="rounded-xl border border-border bg-surface-muted/40 p-5">
+          <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-brand">
+            FD003 audited summary (LSTM seq_baselined)
+          </p>
+          <dl className="mt-4 grid grid-cols-2 gap-4">
+            <div>
+              <dt className="text-[11px] text-ink-muted">OOF N=100 RMSE</dt>
+              <dd className="mt-0.5 font-mono text-sm font-semibold text-ink">
+                {cs.fd003Summary.rmse}
+              </dd>
+            </div>
+            <div>
+              <dt className="text-[11px] text-ink-muted">OOF N=100 MAE</dt>
+              <dd className="mt-0.5 font-mono text-sm font-semibold text-ink">
+                {cs.fd003Summary.mae}
+              </dd>
+            </div>
+            <div>
+              <dt className="text-[11px] text-ink-muted">R² Score</dt>
+              <dd className="mt-0.5 font-mono text-sm font-semibold text-ink">
+                {cs.fd003Summary.r2}
+              </dd>
+            </div>
+            <div>
+              <dt className="text-[11px] text-ink-muted">PHM08 S₁₀₀</dt>
+              <dd className="mt-0.5 font-mono text-sm font-semibold text-ink">
+                {cs.fd003Summary.phmS100}
+              </dd>
+            </div>
+          </dl>
+          <p className="mt-4 border-t border-border/70 pt-3 font-mono text-[11px] text-ink-muted">
+            5-Fold CV: {cs.fd003Summary.cvRmse}
+          </p>
+        </div>
+
+        <div className="rounded-xl border border-border bg-surface-muted/40 p-5">
+          <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-ink-muted">
+            FD001 lifecycle RMSE: causal baselined vs raw
+          </p>
+          <div className="mt-3 grid grid-cols-2 gap-2.5 sm:grid-cols-3">
+            {cs.lifecycleBuckets.map((b) => (
+              <div
+                key={b.bucket}
+                className="rounded-lg border border-border/80 bg-surface/60 px-3 py-2"
+              >
+                <p className="text-[10px] font-semibold text-ink-muted">{b.bucket}</p>
+                <p className="mt-1 font-mono text-xs font-semibold text-brand">
+                  {b.baselined.toFixed(2)}{" "}
+                  <span className="font-normal text-ink-muted">
+                    vs {b.raw.toFixed(2)}
+                  </span>
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* SHAP Findings & Limitations */}
+      <div className="mt-8 grid gap-6 lg:grid-cols-2">
+        <div className="border-l-2 border-brand/40 pl-4">
+          <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-brand">
+            SHAP interpretability findings
+          </p>
+          <ul className="mt-2.5 space-y-2">
+            {cs.shapFindings.map((item) => (
+              <li key={item} className="text-xs leading-relaxed text-ink/85">
+                {item}
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div className="border-l-2 border-border pl-4">
+          <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-ink-muted">
+            Explicit limitations & open work
+          </p>
+          <ul className="mt-2.5 space-y-2">
+            {cs.limitations.map((item) => (
+              <li key={item} className="text-xs leading-relaxed text-ink-muted">
+                {item}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      {/* Research Figures */}
+      <div className="mt-8">
+        <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-ink-muted">
+          Research figures & experiment plots
+        </p>
+        <div className="mt-3 grid gap-4 sm:grid-cols-2">
+          {cs.figures.map((fig) => (
+            <figure
+              key={fig.src}
+              className="overflow-hidden rounded-xl border border-border bg-surface-muted/40"
+            >
+              <img
+                src={fig.src}
+                alt={fig.title}
+                loading="lazy"
+                className="aspect-[16/10] w-full bg-surface object-contain p-2"
+              />
+              <figcaption className="border-t border-border/70 px-4 py-3">
+                <p className="text-xs font-semibold text-ink">{fig.title}</p>
+                <p className="mt-0.5 text-[11px] leading-relaxed text-ink-muted">
+                  {fig.caption}
+                </p>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
+
+      {/* Tech & Link */}
+      <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-border/70 pt-5">
+        <div className="flex flex-wrap gap-2">
+          {cs.tech.map((t) => (
+            <span
+              key={t}
+              className="rounded-md border border-border bg-surface-muted/50 px-2.5 py-1 font-mono text-[11px] text-ink-muted"
+            >
+              {t}
+            </span>
+          ))}
+        </div>
+        <a
+          href={cs.github}
+          target="_blank"
+          rel="noreferrer"
+          className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand transition-colors hover:underline"
+        >
+          View GitHub profile
+          <IconArrowUpRight className="h-4 w-4" />
+        </a>
+      </div>
+    </article>
+  );
+}
+
+export default function Projects() {
+  return (
+    <Section id="projects" className="border-t border-border/60">
+      <div className="mb-12 max-w-2xl">
+        <h2 className="section-label">Selected work & ML research</h2>
+        <p className="mt-5 text-lg leading-relaxed text-ink sm:text-xl">
+          Controlled machine-learning research, security engineering, and systems interface experiments.
         </p>
       </div>
 
-      {/* Featured: Turbofan ML — Full-width case study card */}
-      {featured && (
-        <div className="mb-32 rounded-3xl border border-white/10 bg-[#0a0a0a] p-8 sm:p-12 lg:p-16 shadow-2xl ring-1 ring-white/5 relative overflow-hidden">
-          {/* Background teal glow */}
-          <div className="pointer-events-none absolute -top-32 -right-32 w-96 h-96 rounded-full bg-brand/5 blur-3xl" />
+      <TurbofanCaseStudy />
 
-          <div className="relative">
-            {/* Featured badge + Status */}
-            <div className="flex flex-wrap items-center gap-3 mb-8">
-              <span className="rounded-full bg-brand/10 border border-brand/20 px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-brand">
-                Featured Research
-              </span>
-              <span className={`rounded-full border px-3 py-1 text-xs font-semibold ${statusConfig[featured.status]?.color}`}>
-                {statusConfig[featured.status]?.label}
-              </span>
+      <div className="space-y-16">
+        {projects.map((project) => (
+          <article
+            key={project.id}
+            className="grid items-start gap-7 lg:grid-cols-[0.92fr_1.08fr] lg:gap-12"
+          >
+            <div className="overflow-hidden rounded-2xl border border-border bg-surface-muted/50">
+              {project.imageSrc && (
+                <img
+                  src={project.imageSrc}
+                  alt={`${project.title} preview`}
+                  className="h-full min-h-64 w-full object-cover"
+                  loading="lazy"
+                />
+              )}
             </div>
 
-            <div className="grid lg:grid-cols-[1.2fr_1fr] gap-12 lg:gap-20">
+            <div className="flex flex-col">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="font-mono text-[10px] font-bold uppercase tracking-[0.17em] text-brand">
+                  {project.category}
+                </span>
+                <span className="rounded-full border border-border px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-ink-muted">
+                  {project.status}
+                </span>
+              </div>
 
-              {/* Left: Details */}
-              <div>
-                <h3 className="font-brutalist text-3xl sm:text-4xl lg:text-5xl tracking-wide uppercase text-ink leading-tight mb-6">
-                  Turbofan Engine{" "}
-                  <span className="text-brand">RUL</span>{" "}
-                  Estimation
-                </h3>
+              <h3 className="mt-4 font-display text-2xl font-medium leading-tight tracking-tight text-ink sm:text-3xl">
+                {project.title}
+              </h3>
 
-                <p className="text-base sm:text-lg leading-relaxed text-ink/70 mb-8">
-                  {featured.problem}
-                </p>
+              <p className="mt-4 text-sm leading-relaxed text-ink-muted">
+                <span className="font-semibold text-ink">Problem. </span>
+                {project.problem}
+              </p>
+              <p className="mt-3 text-sm leading-relaxed text-ink/85">
+                {project.description}
+              </p>
 
-                <p className="text-sm leading-relaxed text-ink/60 mb-10">
-                  {featured.description}
-                </p>
-
-                {/* Technical highlights */}
-                <div className="mb-10">
-                  <h4 className="text-xs font-bold uppercase tracking-widest text-ink-muted mb-4">
-                    Technical scope
-                  </h4>
-                  <ul className="flex flex-col gap-2.5">
-                    {featured.features.map((f) => (
-                      <li key={f} className="flex items-start gap-2.5 text-sm text-ink/70">
-                        <span className="mt-1.5 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-brand" />
-                        {f}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                {/* Stack */}
-                <div className="flex flex-wrap gap-2 mb-10">
-                  {featured.tech.map((t) => (
-                    <span key={t} className="rounded-full bg-[#111] border border-white/5 px-4 py-1.5 text-xs font-semibold tracking-wide text-ink/80">
-                      {t}
-                    </span>
-                  ))}
-                </div>
-
-                {/* Important note */}
-                {featured.note && (
-                  <p className="text-xs text-ink/40 italic border-l-2 border-brand/30 pl-4 leading-relaxed">
-                    {featured.note}
+              {project.contribution && (
+                <div className="mt-5 border-l-2 border-brand/40 pl-4">
+                  <p className="font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-ink-muted">
+                    My work
                   </p>
-                )}
+                  <p className="mt-2 text-sm leading-relaxed text-ink/85">
+                    {project.contribution}
+                  </p>
+                </div>
+              )}
 
-                {featured.github && (
+              {project.details?.length > 0 && (
+                <ul className="mt-5 grid gap-2 sm:grid-cols-2">
+                  {project.details.map((detail) => (
+                    <li
+                      key={detail}
+                      className="flex gap-2 text-xs leading-relaxed text-ink-muted"
+                    >
+                      <span
+                        className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand/70"
+                        aria-hidden
+                      />
+                      <span>{detail}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+
+              <div className="mt-6 flex flex-wrap gap-x-3 gap-y-2 border-t border-border/70 pt-4">
+                {project.tech.map((technology) => (
+                  <span
+                    key={technology}
+                    className="font-mono text-[11px] font-medium text-ink-muted"
+                  >
+                    {technology}
+                  </span>
+                ))}
+              </div>
+
+              <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
+                {project.demo && (
                   <a
-                    href={featured.github}
+                    href={project.demo}
                     target="_blank"
                     rel="noreferrer"
-                    className="mt-8 inline-flex items-center gap-2 text-sm font-bold text-ink hover:text-brand transition-colors group"
+                    className="group/link inline-flex items-center gap-2 text-sm font-semibold text-ink transition-colors hover:text-brand"
                   >
-                    View on GitHub
-                    <IconArrowUpRight className="w-4 h-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                    View live demo
+                    <IconArrowUpRight className="h-4 w-4 transition-transform group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5" />
+                  </a>
+                )}
+                {project.repo && (
+                  <a
+                    href={project.repo}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-2 text-sm font-medium text-ink-muted transition-colors hover:text-ink"
+                  >
+                    Source code
+                    <IconArrowUpRight className="h-3.5 w-3.5" />
                   </a>
                 )}
               </div>
-
-              {/* Right: Visual placeholder / dataset info */}
-              <div className="flex flex-col gap-6">
-                <div className="rounded-2xl border border-white/5 bg-[#0d0d10] p-8 font-mono text-xs text-ink/50 leading-relaxed">
-                  <p className="text-brand mb-3 font-bold not-italic">Dataset: NASA C-MAPSS</p>
-                  <p>FD001 — Single condition, single fault</p>
-                  <p>FD002 — Multi condition, single fault</p>
-                  <p>FD003 — Single condition, multiple faults</p>
-                  <p>FD004 — Multi condition, multiple faults</p>
-                  <div className="mt-6 border-t border-white/5 pt-6">
-                    <p className="text-brand mb-2 font-bold not-italic">Model: LSTM Sequence Network</p>
-                    <p>Input: Multivariate sensor time-series</p>
-                    <p>Target: Remaining Useful Life (RUL)</p>
-                    <p>Eval: PHM08 scoring function</p>
-                  </div>
-                  <div className="mt-6 border-t border-white/5 pt-6 text-brand/70">
-                    <p>Experiments: running...</p>
-                    <p>Benchmarks: pending audit</p>
-                  </div>
-                </div>
-
-                <div className="rounded-2xl border border-white/5 bg-[#0d0d10] p-6">
-                  <p className="text-xs font-bold uppercase tracking-widest text-ink-muted mb-4">Research approach</p>
-                  <div className="flex flex-col gap-3">
-                    {["Data exploration & sensor selection", "Degradation modelling", "LSTM training & tuning", "Cross-dataset evaluation", "PHM08 scoring & analysis"].map((step, i) => (
-                      <div key={step} className="flex items-center gap-3 text-sm text-ink/60">
-                        <span className="text-brand font-mono text-xs font-bold">{String(i + 1).padStart(2, "0")}</span>
-                        {step}
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              </div>
-
             </div>
-          </div>
-        </div>
-      )}
-
-      {/* Other Projects */}
-      <div className="flex flex-col gap-20">
-        {rest.map((p, i) => {
-          const shortTitle = p.title.split(" — ")[0];
-          const isReversed = i % 2 !== 0;
-          const statusStyle = statusConfig[p.status] || statusConfig.archived;
-
-          return (
-            <div
-              key={p.id}
-              className={`flex flex-col gap-12 lg:gap-20 items-center ${isReversed ? "lg:flex-row-reverse" : "lg:flex-row"}`}
-            >
-              {/* Image Area */}
-              <div className="w-full lg:w-3/5 group">
-                <a
-                  href={p.demo || p.github || "#"}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="block relative rounded-2xl overflow-hidden border border-white/10 bg-[#0d0d10] shadow-2xl ring-1 ring-white/5 transition-transform duration-500 hover:-translate-y-2"
-                >
-                  <div className="absolute inset-0 bg-brand/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-10 flex items-center justify-center backdrop-blur-sm">
-                    <span className="bg-ink text-surface px-6 py-3 rounded-full font-bold tracking-wide text-sm flex items-center gap-2 transform translate-y-4 group-hover:translate-y-0 transition-all duration-500">
-                      View Project <IconArrowUpRight className="w-4 h-4" />
-                    </span>
-                  </div>
-                  {p.imageSrc ? (
-                    <img
-                      src={p.imageSrc}
-                      alt={`${p.title} preview`}
-                      className="w-full h-auto object-cover opacity-90 transition-all duration-700 group-hover:scale-105 group-hover:opacity-100"
-                    />
-                  ) : (
-                    <div className="w-full aspect-[16/10] flex items-center justify-center bg-surface-muted/20">
-                      <span className="font-brutalist text-4xl text-ink-muted opacity-20">{shortTitle}</span>
-                    </div>
-                  )}
-                </a>
-              </div>
-
-              {/* Details Area */}
-              <div className="w-full lg:w-2/5 flex flex-col gap-5">
-                <span className={`self-start rounded-full border px-3 py-1 text-xs font-semibold ${statusStyle.color}`}>
-                  {statusStyle.label}
-                </span>
-
-                <h3 className="font-brutalist text-3xl sm:text-4xl tracking-wide uppercase text-ink">
-                  {shortTitle}
-                </h3>
-
-                <p className="text-sm text-ink/60 leading-relaxed">{p.problem}</p>
-                <p className="text-base leading-relaxed text-ink/80">{p.description}</p>
-
-                <div className="flex flex-wrap gap-2 mt-1">
-                  {p.tech.map((t) => (
-                    <span key={t} className="rounded-full bg-[#111] border border-white/5 px-3.5 py-1.5 text-xs font-semibold tracking-wide text-ink/80">
-                      {t}
-                    </span>
-                  ))}
-                </div>
-
-                <div className="mt-2 flex items-center gap-6">
-                  {p.demo && (
-                    <a href={p.demo} target="_blank" rel="noreferrer" className="group/link flex items-center gap-2 text-sm font-bold text-ink hover:text-brand transition-colors">
-                      Live Demo
-                      <IconArrowUpRight className="h-4 w-4 transition-transform group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5" />
-                    </a>
-                  )}
-                  {p.github && (
-                    <a href={p.github} target="_blank" rel="noreferrer" className="text-sm font-medium text-ink-muted hover:text-ink transition-colors">
-                      GitHub
-                    </a>
-                  )}
-                </div>
-              </div>
-            </div>
-          );
-        })}
+          </article>
+        ))}
       </div>
     </Section>
   );

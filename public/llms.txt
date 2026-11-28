@@ -1,0 +1,20 @@
+﻿# Ashiq Rahman
+
+> Official personal portfolio and engineering record of Ashiq Rahman — Founder & CTO of QueueFree Technologies Private Limited, B.Tech Computer Science Engineering (AI & Data Science) student at Hindustan Institute of Technology and Science (Chennai, India), software engineer, and applied machine learning builder.
+
+## Quick Facts (Entity Summary)
+- **Full Name:** Ashiq Rahman (Ashiq Rahman S)
+- **Role:** Founder & CTO at QueueFree Technologies Private Limited
+- **Education:** B.Tech CSE — AI & Data Science (2024–2028), Hindustan Institute of Technology and Science, Chennai, India
+- **Location:** Chennai, India
+- **Official Website:** https://ashiq.dpdns.org/
+- **Startup Website:** https://queuefreehealth.com/
+- **GitHub:** https://github.com/ASHIQ-003
+- **LinkedIn:** https://www.linkedin.com/in/ashiq-rahman-s-48a550314
+- **Contact:** sashiqrahman003@gmail.com
+
+## Primary Projects
+1. **QueueFree (https://queuefreehealth.com/)** — Real-time hospital outpatient department (OPD) queue infrastructure. Built with Next.js, TypeScript, Tailwind CSS, Firebase Firestore (`onSnapshot` real-time sync), Firebase Auth, atomic server-side transactions, and PWA support. Current wait-time estimation is deterministic (patients ahead * observed average consultation time), not AI-powered. MVP is deployed; clinic validation is ongoing.
+2. **TurbofanGuard — Turbofan Engine Remaining Useful Life (RUL) Estimation** — Applied ML research on NASA C-MAPSS benchmark datasets (`FD001`–`FD004`). Leakage-controlled engine-disjoint 80/20 holdout and 5-fold GroupKFold CV comparing causal tabular models (`XGBoost`, `LightGBM`, `Random Forest`, `Ridge`) with a 2-layer PyTorch LSTM (`seq_baselined`, 34 channels, 30-cycle causal window, `cap_125`). Audited results on `FD001` (`RMSE 12.30 +- 0.78`, `MAE 9.02 +- 0.72`, `R2 0.899` on OOF N=100 truncated draws) and `FD003` (`RMSE 12.66 +- 1.79`, `MAE 8.99 +- 1.47`, `R2 0.892`). `FD002`/`FD004` and blind test-set scoring remain in progress.
+3. **Web Application Firewall & Security Monitor (https://github.com/ASHIQ-003/ai_security_system)** — Flask-based HTTP request inspection pipeline (`@before_request` middleware), multi-signal pattern scoring, API-key authentication, PostgreSQL persistence, and SOC monitoring dashboard.
+4. **AI OS Interface (https://github.com/ASHIQ-003/ai-os)** — Frontend and systems-interface experiment built with React, Vite, and Tailwind CSS.

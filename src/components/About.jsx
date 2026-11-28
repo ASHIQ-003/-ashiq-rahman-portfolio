@@ -1,64 +1,57 @@
 ﻿import Section from "./Section";
-import { about } from "../content";
-import { IconArrowUpRight } from "./icons.jsx";
+import { about, foundersNote } from "../content";
 
 export default function About() {
   return (
-    <Section id="about" className="border-t border-border/50 pt-32 pb-32">
-
-      {/* Header Tag */}
-      <div className="flex items-center gap-3 mb-16 max-w-6xl mx-auto">
-        <svg className="animate-[spin_4s_linear_infinite]" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 25 29" width="16" fill="none">
-          <circle cx="12.5" cy="5" r="4" fill="#1f1f22" />
-          <circle cx="4" cy="12" r="4" fill="#1f1f22" />
-          <circle cx="21" cy="12" r="4" fill="#1f1f22" />
-          <circle cx="7" cy="22" r="4" fill="#1f1f22" />
-          <circle cx="18" cy="22" r="4" fill="#1f1f22" />
-          <circle cx="12.5" cy="14" r="4" fill="#00d2c8" />
-        </svg>
-        <span className="text-xs font-semibold uppercase tracking-widest text-ink-muted">The Engineer</span>
-      </div>
-
-      {/* Split Layout */}
-      <div className="grid lg:grid-cols-[1fr_1.5fr] gap-12 lg:gap-24 items-start max-w-6xl mx-auto">
-
-        {/* Left: Brutalist Title */}
-        <div className="lg:sticky lg:top-32">
-          <h2 className="font-brutalist text-6xl sm:text-7xl md:text-8xl tracking-tight text-ink uppercase leading-[0.9]">
-            Build. <br className="hidden sm:block" />
-            <span className="text-brand">Ship.</span> <br className="hidden sm:block" />
-            Learn.
-          </h2>
+    <Section id="about" className="border-t border-border/70">
+      <div className="grid gap-12 lg:grid-cols-[0.72fr_1.28fr] lg:gap-16">
+        <div className="lg:sticky lg:top-24 lg:self-start">
+          <h2 className="section-label">About</h2>
+          <p className="mt-4 font-display text-3xl font-medium tracking-tight text-ink sm:text-4xl">
+            Product engineering grounded in measured execution.
+          </p>
+          <blockquote className="mt-8 border-l-2 border-brand/50 pl-4">
+            <p className="text-sm italic leading-relaxed text-ink-muted">
+              &ldquo;{foundersNote.body}&rdquo;
+            </p>
+          </blockquote>
         </div>
 
-        {/* Right: Bio & Capabilities */}
-        <div className="flex flex-col gap-16 mt-4 lg:mt-0">
-
-          <p className="text-xl sm:text-2xl leading-relaxed text-ink/80 font-display">
+        <div className="space-y-8">
+          <p className="text-base leading-relaxed text-ink/90 sm:text-lg">
             {about.bio}
           </p>
 
-          <div className="border-t border-white/5 pt-12">
-            <h3 className="text-sm font-bold uppercase tracking-widest text-ink-muted mb-8 flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-brand" />
+          <div className="editorial-card p-6">
+            <h3 className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-ink-muted">
+              Engineering principles
+            </h3>
+            <ul className="mt-4 space-y-3">
+              {about.principles.map((p) => (
+                <li key={p} className="flex items-start gap-3 text-sm leading-relaxed text-ink/85">
+                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand" aria-hidden />
+                  <span>{p}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div>
+            <h3 className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-ink-muted">
               {about.toolsLabel}
             </h3>
-
-            <div className="flex flex-wrap gap-3">
+            <div className="mt-4 flex flex-wrap gap-2">
               {about.skills.map((s) => (
                 <span
                   key={s}
-                  className="rounded-full border border-white/5 bg-[#0a0a0a] px-5 py-2.5 text-sm font-semibold tracking-wide text-ink hover:border-brand/40 hover:text-brand transition-colors duration-300 shadow-sm flex items-center gap-2 cursor-default group"
+                  className="rounded-full border border-border bg-surface-elevated px-3.5 py-1.5 text-xs font-medium text-ink"
                 >
                   {s}
-                  <IconArrowUpRight className="w-3 h-3 opacity-0 -translate-x-2 transition-all duration-300 group-hover:opacity-100 group-hover:translate-x-0" />
                 </span>
               ))}
             </div>
           </div>
-
         </div>
-
       </div>
     </Section>
   );

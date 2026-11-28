@@ -1,9 +1,19 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://ashiq.dpdns.org/</loc>
     <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://ashiq.dpdns.org/ashiq-rahman.jpg</image:loc>
+      <image:title>Ashiq Rahman — Founder and CTO of QueueFree Technologies</image:title>
+      <image:caption>Portrait of Ashiq Rahman, Founder and CTO of QueueFree Technologies Private Limited and B.Tech CSE (AI and Data Science) student in Chennai, India.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://ashiq.dpdns.org/og-image.png</image:loc>
+      <image:title>Ashiq Rahman Portfolio Card</image:title>
+    </image:image>
   </url>
 </urlset>

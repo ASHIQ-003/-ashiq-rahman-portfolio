@@ -2,17 +2,22 @@ import { useState, useEffect, useRef } from "react";
 import { site } from "../content";
 
 const COMMANDS = [
-  { id: "projects", title: "Go to Projects", action: () => window.location.href = "#projects" },
-  { id: "startup", title: "Go to Startup (QueueFree)", action: () => window.location.href = "#startup" },
-  { id: "contact", title: "Contact Me", action: () => window.location.href = "#contact" },
-  { id: "github", title: "Open GitHub", action: () => window.open(site.links.github, "_blank") },
-  { id: "linkedin", title: "Open LinkedIn", action: () => window.open(site.links.linkedin, "_blank") },
-  { id: "resume", title: "Download Resume", action: () => {
-      const a = document.createElement('a');
-      a.href = "/resume.pdf";
-      a.download = "resume.pdf";
+  { id: "startup", title: "Go to QueueFree Startup", action: () => { window.location.hash = "#startup"; } },
+  { id: "projects", title: "Go to ML Research & Projects", action: () => { window.location.hash = "#projects"; } },
+  { id: "about", title: "Go to About", action: () => { window.location.hash = "#about"; } },
+  { id: "certificates", title: "Go to Certificates", action: () => { window.location.hash = "#certificates"; } },
+  { id: "contact", title: "Contact Me", action: () => { window.location.hash = "#contact"; } },
+  { id: "github", title: "Open GitHub", action: () => window.open(site.links.github, "_blank", "noreferrer") },
+  { id: "linkedin", title: "Open LinkedIn", action: () => window.open(site.links.linkedin, "_blank", "noreferrer") },
+  {
+    id: "resume",
+    title: "Download Resume (PDF)",
+    action: () => {
+      const a = document.createElement("a");
+      a.href = site.links.resume;
+      a.download = "Ashiq_Rahman_Resume.pdf";
       a.click();
-    } 
+    },
   },
 ];
 
@@ -56,6 +61,7 @@ export default function CommandPalette() {
       onClick={(e) => e.target === e.currentTarget && setOpen(false)}
       role="dialog"
       aria-modal="true"
+      aria-label="Command palette"
     >
       <div className="animate-modal-in w-full max-w-xl overflow-hidden rounded-2xl border border-border bg-surface shadow-2xl">
         <div className="flex items-center border-b border-border px-4">

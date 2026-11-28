@@ -1,14 +1,16 @@
-﻿// ─────────────────────────────────────────────────────────────
-// content.js  –  Single source of truth for the portfolio
-// ─────────────────────────────────────────────────────────────
-
-export const site = {
+﻿export const site = {
   name: "Ashiq Rahman",
-  title: "Founder · Software Engineer · Applied ML Builder",
-  tagline: "Building software systems, experimenting with machine learning, and turning ideas into working products.",
-  heroFocus: "I build from the ground up — architecture to deployment. Founded QueueFree to solve a real problem in hospital operations. Currently working on applied ML research using real aerospace datasets.",
+  headlineRole: "Founder · Software Engineer · Applied ML Builder",
+  title: "Founder & CTO @ QueueFree",
+  tagline:
+    "I build software systems around real-world operational problems — and test machine-learning models against controlled data, not hype.",
+  heroFocus:
+    "Founder & CTO of QueueFree Technologies (real-time hospital OPD queue infrastructure) and researcher behind TurbofanGuard (leakage-controlled LSTM RUL estimation on NASA C-MAPSS). B.Tech CSE — AI & Data Science in Chennai.",
   email: "sashiqrahman003@gmail.com",
+  location: "Chennai, India",
+  availability: "Open to software engineering & applied ML roles, internships, and technical collaborations.",
   domain: "https://ashiq.dpdns.org",
+  portrait: "/ashiq-rahman.jpg",
   links: {
     startup: "https://queuefreehealth.com/",
     linkedin: "https://www.linkedin.com/in/ashiq-rahman-s-48a550314",
@@ -17,221 +19,337 @@ export const site = {
   },
 };
 
+export const selectedWorkHighlights = [
+  {
+    id: "queuefree",
+    tag: "Flagship Startup · Healthcare Infrastructure",
+    title: "QueueFree",
+    summary:
+      "Real-time hospital OPD queue infrastructure replacing manual clinic coordination with synchronized QR check-in, doctor controls, and admin operations.",
+    meta: "Next.js · TypeScript · Firestore · MVP Deployed",
+    href: "#startup",
+  },
+  {
+    id: "turbofan-rul",
+    tag: "Applied ML Research · Time-Series",
+    title: "TurbofanGuard (RUL Estimation)",
+    summary:
+      "Leakage-controlled LSTM & gradient-boosted Remaining Useful Life research on NASA C-MAPSS datasets with audited FD001 & FD003 benchmarks.",
+    meta: "PyTorch LSTM · XGBoost · SHAP · C-MAPSS",
+    href: "#projects",
+  },
+];
+
 export const about = {
-  bio: "I'm a B.Tech CSE (AI & Data Science) student and founder who actually ships. I started QueueFree because I saw hospitals wasting hours on a problem software could fix. I designed the system architecture, wrote the backend APIs, built the frontend, and deployed it — solo. Outside of QueueFree, I'm building an LSTM-based machine learning model for turbofan engine RUL estimation using NASA's C-MAPSS benchmark datasets — not because someone assigned it, but because time-series degradation modelling is a genuinely hard problem worth solving.",
-  toolsLabel: "What I build with",
+  bio: "I am a B.Tech Computer Science Engineering student specialising in Artificial Intelligence and Data Science at Hindustan Institute of Technology and Science, Chennai, and the Founder & CTO of QueueFree Technologies Private Limited. I like owning a problem from first principles through architecture, backend APIs, interface design, evaluation, and deployment. Right now my work spans two tracks: shipping practical hospital queue software at QueueFree, and running reproducible, anti-leakage machine-learning experiments on multivariate sensor degradation.",
+  principles: [
+    "Ship working software with clear system boundaries before adding complexity.",
+    "Prefer deterministic logic where transparency matters (like clinic queue wait times) over forced AI claims.",
+    "Report machine-learning experiments with engine-disjoint splits, variance across seeds, and explicit limitations.",
+  ],
+  toolsLabel: "Core focus areas",
   skills: [
-    "Python",
-    "React",
-    "Flask / FastAPI",
-    "PostgreSQL",
-    "Supabase",
-    "TypeScript",
-    "REST APIs",
-    "LSTM / Deep Learning",
-    "Pandas / NumPy",
-    "Vercel",
-    "System Design",
-    "Git / GitHub",
+    "Full-Stack Product Engineering",
+    "Next.js & React",
+    "TypeScript & Python",
+    "Flask / REST APIs",
+    "Firebase Firestore & PostgreSQL",
+    "PyTorch LSTM & Sequence Modelling",
+    "XGBoost / LightGBM / SHAP",
+    "Anti-Leakage ML Evaluation",
   ],
 };
 
 export const impact = {
-  headline: "Built & deployed",
+  headline: "Execution & engineering proof",
+  subtitle:
+    "Every claim below corresponds to deployed software, public repositories, or audited experiment logs.",
   bullets: [
-    "Founded QueueFree Technologies — real-time hospital OPD queue infrastructure, built and deployed end-to-end",
-    "Architected and shipped a multi-tenant Web Application Firewall with real-time threat detection and dashboard",
-    "Built an AI OS Interface — a frontend and systems-interface experiment, deployed and publicly accessible",
-    "Working on turbofan engine RUL estimation using NASA C-MAPSS datasets and LSTM sequence modelling",
-    "Full ownership across every layer: system design, backend APIs, frontend, database, and cloud deployment",
+    "Founded QueueFree Technologies Private Limited and built the end-to-end OPD queue web application (Next.js, TypeScript, Firebase Firestore atomic transactions, and role-based dashboards).",
+    "Built TurbofanGuard on NASA C-MAPSS with strict engine-disjoint splits, automated anti-leakage tests, and audited FD001 & FD003 benchmarks (LSTM RMSE 12.30 on FD001 vs 14.73 XGBoost).",
+    "Engineered a Flask-based Web Application Firewall & SOC Monitor with HTTP request inspection middleware, multi-signal scoring, API-key isolation, and PostgreSQL persistence.",
+    "Designed and deployed an interactive React systems-interface experiment (AI OS Interface) alongside foundational coursework in AI & Data Science.",
   ],
   metrics: [
-    { label: "Products founded", value: "1" },
-    { label: "Live deployed systems", value: "3+" },
-    { label: "ML research projects", value: "1" },
-    { label: "Certifications earned", value: "30+" },
+    { label: "Flagship startup", value: "QueueFree" },
+    { label: "Degree track", value: "B.Tech AI & DS" },
+    { label: "Audited ML subsets", value: "FD001 & FD003" },
+    { label: "Best FD001 OOF RMSE", value: "12.30 ± 0.78" },
   ],
 };
 
 export const foundersNote = {
-  title: "Why I build",
-  body: "Problems in the real world don't fix themselves. QueueFree started with a simple observation — hospitals waste hours daily on something software can solve. That observation became a product. I'm not waiting for permission to build something that matters.",
+  title: "Engineering perspective",
+  body: "I would rather show a real architecture diagram, an audited benchmark table with its failure buckets, and an honest note about what is still in progress than inflate numbers for effect.",
 };
 
 export const techStack = {
-  title: "The stack",
-  subtitle: "Tools I reach for when building end-to-end — from interface to infrastructure.",
+  title: "Technical capabilities",
+  subtitle:
+    "The tools I actively use across product engineering, backend APIs, databases, and applied ML research.",
   groups: [
-    { name: "Languages", items: ["Python", "JavaScript", "TypeScript"] },
-    { name: "Frontend", items: ["React", "Vite", "Tailwind CSS", "HTML / CSS"] },
-    { name: "Backend", items: ["Flask", "FastAPI", "REST APIs", "PostgreSQL", "SQLite", "Supabase"] },
-    { name: "Machine Learning", items: ["LSTM", "Pandas", "NumPy", "scikit-learn", "Matplotlib", "Time-Series Analysis"] },
-    { name: "Cloud & Infrastructure", items: ["Vercel", "Git", "GitHub", "Linux"] },
+    {
+      name: "Languages",
+      items: ["Python", "TypeScript", "JavaScript", "SQL"],
+    },
+    {
+      name: "Frontend & Product",
+      items: ["Next.js", "React", "Vite", "Tailwind CSS", "PWA / Service Workers"],
+    },
+    {
+      name: "Backend & Persistence",
+      items: ["Flask", "FastAPI", "REST APIs", "Firebase Firestore", "PostgreSQL", "SQLite", "Twilio / FCM"],
+    },
+    {
+      name: "Applied ML & Data",
+      items: ["PyTorch (LSTM)", "XGBoost", "LightGBM", "scikit-learn", "SHAP", "Pandas & NumPy", "Matplotlib"],
+    },
+    {
+      name: "Engineering & Tooling",
+      items: ["Git & GitHub", "Pytest", "Playwright", "Vercel", "Firebase Auth"],
+    },
   ],
 };
 
 export const startup = {
   title: "QueueFree",
+  company: "QueueFree Technologies Private Limited",
   role: "Founder & CTO",
-
-  thesisTitle: "Why QueueFree exists",
-  thesisBody: [
-    "Hospitals lose hours every day to broken queue management. Patients arrive with no idea when they'll be seen. Doctors and reception staff manage it manually — clipboards, shouting names, guesswork. The medical care is often good. The operational infrastructure around it is not.",
-    "QueueFree is real-time hospital OPD queue infrastructure. It gives clinics full visibility into their patient flow, and patients a predictable wait. It replaces clipboard workflows with a silent, synchronized system that works across patient-facing, doctor-side, and admin interfaces.",
-    "I built the entire stack: the real-time database schema, backend APIs, doctor-side interface, admin analytics, and cloud deployment. QueueFree is deployed and functional. Active hospital validation is ongoing.",
-  ],
-
-  stats: [
-    { label: "Status", value: "Deployed" },
-    { label: "Founded", value: "2025" },
-    { label: "Market", value: "Healthcare / India" },
-  ],
-
   url: "https://queuefreehealth.com/",
-  imageSrc: "/queuefree-banner.png",
-  figureCaption: "QueueFree — Real-time hospital queue management platform.",
+  thesisTitle: "Real-time hospital OPD queue infrastructure",
+  problem:
+    "Outpatient departments across clinics and hospitals lose hours every day to uncoordinated queues. Patients arrive without knowing when they will be seen, while receptionists and doctors rely on paper registers, manual token calling, and ad-hoc guesswork.",
+  thesisBody: [
+    "I started building QueueFree to give outpatient clinics a lightweight, synchronized queue layer that works without forcing patients to download an app.",
+    "Patients join a doctor's live queue via a QR code or link and track their token and queue position in real time from any mobile browser. Receptionists manage check-ins and session status, doctors control token progression with optimistic UI updates, and hospital administrators oversee clinic operations.",
+    "Wait-time estimation in the current queue engine is deliberately deterministic — calculated from active patients ahead and observed consultation pace — rather than marketed as AI. The MVP is deployed, and active validation with clinics is ongoing; no clinical adoption or patient volume figures are claimed ahead of live operational evidence.",
+  ],
+  architecture: [
+    {
+      step: "01 · Patient Intake",
+      title: "QR / Link Browser Check-In",
+      detail: "Zero app install PWA; patients join via clinic QR code and receive live token updates.",
+    },
+    {
+      step: "02 · Atomic API",
+      title: "Next.js Route Handlers",
+      detail: "Input sanitization, JWT verification, and atomic Firestore commit transactions prevent double-token races.",
+    },
+    {
+      step: "03 · Real-Time Sync",
+      title: "Firestore onSnapshot + FCM / Twilio",
+      detail: "Sub-second queue state propagation across Patient, Reception, Doctor, and Admin role views.",
+    },
+  ],
+  stats: [
+    { label: "Role", value: "Founder & CTO" },
+    { label: "Wait Engine", value: "Deterministic (Non-AI)" },
+    { label: "Stage", value: "MVP Deployed · Validation Ongoing" },
+    { label: "Founded", value: "2025" },
+  ],
+  stack: ["Next.js", "TypeScript", "Tailwind CSS", "Firebase Firestore", "Firebase Auth", "Twilio / FCM", "PWA"],
+};
+
+export const turbofanCaseStudy = {
+  id: "turbofan-rul",
+  title: "Turbofan Engine Remaining Useful Life Estimation (TurbofanGuard)",
+  category: "Applied ML Research · Time-Series Prognostics",
+  status: "FD001 & FD003 Audited · FD002 & FD004 In Progress",
+  scopeNote:
+    "Estimates simulated Remaining Useful Life (cycles remaining before end-of-life) on NASA C-MAPSS run-to-failure trajectories — not exact failure-time prediction or aviation-certified airworthiness.",
+  problem:
+    "Aircraft turbofan engines degrade nonlinearly across operating cycles. Estimating Remaining Useful Life (RUL) from noisy multivariate gas-path sensors requires preventing temporal/engine data leakage while keeping predictions accurate as engines enter late-life wear.",
+  approach:
+    "Built a leakage-controlled PyTorch and gradient-boosting pipeline under a frozen Research Protocol v1.0. Every split is strictly engine-disjoint (80/20 holdout across 3 seeds and 5-fold GroupKFold CV). Feature scalers and constant-sensor filters (dropping s1, s5, s10, s16, s18, s19 on FD001) fit exclusively on training partitions. Models predict piece-wise capped RUL (cap_125) and are scored against uncapped ground-truth RUL using MAE, RMSE, R², and the asymmetric PHM08 score (early_denom = 13.0, late_denom = 10.0).",
+  pipelineSteps: [
+    { title: "Raw C-MAPSS", desc: "15 active sensors + 3 settings" },
+    { title: "Engine-Disjoint Split", desc: "Zero unit_id overlap (CV5 + Holdout)" },
+    { title: "Causal Baselining", desc: "30-cycle window + init_drift (34 ch)" },
+    { title: "2-Layer PyTorch LSTM", desc: "Hidden 64, 60,993 params, AdamW" },
+    { title: "Audited Evaluation", desc: "OOF N=100 draws + PHM08 + SHAP" },
+  ],
+  fd001Benchmarks: [
+    { model: "LSTM (seq_baselined, cap_125)", rmse: 12.30, rmseStd: 0.78, mae: 9.02, r2: 0.899, phmS100: 258.7, bias: "+0.01", highlight: true },
+    { model: "XGBoost (causal_temporal, cap_125)", rmse: 14.73, rmseStd: 0.95, mae: 11.15, r2: 0.853, phmS100: 355.8, bias: "-0.05", highlight: false },
+    { model: "LightGBM (causal_temporal, cap_125)", rmse: 14.91, rmseStd: 1.16, mae: 11.20, r2: 0.850, phmS100: 370.0, bias: "-0.22", highlight: false },
+    { model: "Random Forest (causal_temporal, cap_125)", rmse: 16.30, rmseStd: 0.96, mae: 12.18, r2: 0.821, phmS100: 477.4, bias: "+0.07", highlight: false },
+    { model: "LSTM (seq_raw, cap_125)", rmse: 18.67, rmseStd: 1.03, mae: 14.22, r2: 0.765, phmS100: 770.4, bias: "-0.72", highlight: false },
+    { model: "Ridge (causal_temporal, cap_125)", rmse: 19.12, rmseStd: 0.64, mae: 15.70, r2: 0.755, phmS100: 667.3, bias: "+2.88", highlight: false },
+  ],
+  fd003Summary: {
+    rmse: "12.66 ± 1.79",
+    mae: "8.99 ± 1.47",
+    r2: "0.892",
+    phmS100: "307.6 ± 126.7",
+    cvRmse: "12.30 ± 2.28 (rul_le_145)",
+  },
+  lifecycleBuckets: [
+    { bucket: "0–30 (Critical)", baselined: 5.05, raw: 6.48 },
+    { bucket: "31–60 (Late)", baselined: 6.64, raw: 16.05 },
+    { bucket: "61–100 (Mid)", baselined: 16.81, raw: 25.48 },
+    { bucket: "101–125 (Cap)", baselined: 10.09, raw: 19.72 },
+    { bucket: "126–145 (Test Range)", baselined: 16.08, raw: 22.48 },
+    { bucket: ">145 (Early High-RUL)", baselined: 71.93, raw: 72.46 },
+  ],
+  shapFindings: [
+    "Over 92% of Stage 1 tree attribution rests on physical gas-path sensors rather than raw cycle index (6.61%).",
+    "Top sensors by |SHAP| share: s11 (Ps30: 18.07%), s4 (T50: 11.93%), s12 (phi: 8.32%), s15 (BPR: 7.00%).",
+    "Adding init_drift baseline channels (32.92% SHAP share) cuts LSTM FD001 OOF RMSE from 18.67 down to 12.30.",
+  ],
+  limitations: [
+    "cap_125 intentionally trades off accuracy above RUL > 145 (RMSE 71.93) in exchange for low critical/late-life error (RMSE 5.05–6.64).",
+    "Multi-operating-condition subsets (FD002 & FD004) and official blind test-set scoring are still in progress; no unverified FD002/FD004 numbers are published yet.",
+  ],
+  figures: [
+    {
+      src: "/research/lstm-vs-stage1.png",
+      title: "Stage 2A LSTM vs Stage 1 Tabular Baselines (FD001)",
+      caption: "Audited FD001 comparison across OOF N=100 truncated draws and 5-fold CV.",
+    },
+    {
+      src: "/research/lstm-trajectories.png",
+      title: "Validation Engine Degradation Trajectories",
+      caption: "Predicted vs true RUL trajectories for held-out validation engines under cap_125.",
+    },
+    {
+      src: "/research/shap-attribution.png",
+      title: "SHAP Physical Sensor & Transform Attribution",
+      caption: "Model attribution split across physical gas-path sensors and causal baseline transforms.",
+    },
+    {
+      src: "/research/sensor-degradation.png",
+      title: "FD001 Multivariate Sensor Degradation Trends",
+      caption: "Normalized sensor drift trajectories across engine operating lifecycles.",
+    },
+  ],
+  tech: ["Python", "PyTorch (LSTM)", "XGBoost", "LightGBM", "SHAP", "Pandas / NumPy", "Pytest"],
+  github: "https://github.com/ASHIQ-003",
 };
 
 export const projects = [
-  // ── Turbofan ML (Featured) ─────────────────────────────────
-  {
-    id: "turbofan-rul",
-    title: "Turbofan Engine Remaining Useful Life Estimation",
-    status: "in-progress",
-    problem:
-      "Aircraft turbofan engines degrade over thousands of operating cycles. Knowing how much useful life remains before an engine needs maintenance — Remaining Useful Life (RUL) — is critical for safety scheduling and cost reduction. The challenge is modelling degradation accurately from noisy multivariate sensor data.",
-    description:
-      "Applied ML research project using NASA's C-MAPSS turbofan engine benchmark datasets (FD001–FD004). Training LSTM sequence models to estimate RUL from multivariate time-series sensor readings. Experiments include cross-dataset evaluation, multi-seed validation, PHM08 scoring, and per-engine truncated evaluation.",
-    proof: {
-      status: "In Progress",
-      type: "ML Research",
-      host: "GitHub",
-    },
-    signals: ["NASA C-MAPSS benchmark", "LSTM sequence modelling", "Multi-dataset evaluation"],
-    features: [
-      "FD001–FD004 datasets (single & multi-condition)",
-      "Multivariate sensor time-series analysis",
-      "LSTM-based degradation modelling",
-      "PHM08 scoring function",
-      "RUL-range analysis and per-engine evaluation",
-      "Cross-dataset generalisability experiments",
-    ],
-    tech: ["Python", "LSTM", "Pandas", "NumPy", "scikit-learn", "Matplotlib"],
-    note: "Experiments are ongoing. Benchmark metrics will be published after full FD002–FD004 evaluation and audit.",
-    github: "https://github.com/ASHIQ-003",
-    demo: null,
-    featured: true,
-  },
-
-  // ── AI OS Interface ─────────────────────────────────────────
-  {
-    id: "ai-os",
-    title: "AI OS Interface",
-    status: "live",
-    problem:
-      "Exploring what a structured system-style UI looks like when paired with AI-driven interactions — the kind of interface that feels like a working environment, not a chatbot wrapper.",
-    description:
-      "A frontend and systems-interface experiment. Builds a system-style UI with structured panels, interactive components, and smooth transitions. Deployed on Vercel.",
-    proof: {
-      status: "Live",
-      type: "Frontend / Interface Experiment",
-      host: "Vercel",
-    },
-    signals: ["Live and deployed", "End-to-end build", "Vercel"],
-    features: [
-      "System-style UI design",
-      "Interactive panel components",
-      "Smooth transitions and animations",
-      "Responsive layout",
-    ],
-    tech: ["React", "Tailwind CSS", "Vite"],
-    github: "https://github.com/ASHIQ-003/ai-os",
-    demo: "https://ai-os-five.vercel.app/",
-    featured: false,
-  },
-
-  // ── AI Security WAF ─────────────────────────────────────────
   {
     id: "ai-security",
     title: "Web Application Firewall & Security Monitor",
-    status: "live",
+    category: "Backend Engineering · Application Security",
+    status: "Deployed Demo",
     problem:
-      "Most small-scale deployments lack any real-time threat visibility — requests hit the backend and there's no layer inspecting or logging security events. Building a WAF from scratch forces you to understand what that inspection actually looks like.",
+      "Raw HTTP logs rarely highlight active multi-stage threats. A security monitor needs inline request inspection, structured persistence, and clear analyst context.",
     description:
-      "A multi-tenant Web Application Firewall with request inspection, real-time threat detection, security event logging, and a monitoring dashboard. Built with Flask, backed by PostgreSQL, and secured with API-key authentication.",
-    proof: {
-      status: "Live",
-      type: "Full-stack security system",
-      host: "Deployed",
-    },
-    signals: ["Request inspection pipeline", "Real-time threat detection", "PostgreSQL persistence", "API-key auth"],
-    features: [
-      "HTTP request inspection and filtering",
-      "Real-time threat detection and event logging",
-      "Security events dashboard",
-      "API-key authentication layer",
-      "PostgreSQL-backed persistence",
-      "Flask backend architecture",
+      "A Flask-based Web Application Firewall and Security Operations Center (SOC) prototype using @before_request middleware to inspect live HTTP requests against multi-signal regex rules across 9 attack categories, persist security events to PostgreSQL, isolate tenants via API keys, and surface activity on a real-time dashboard.",
+    contribution:
+      "Designed and implemented the Flask inspection middleware, multi-signal scoring pipeline, API-key authentication layer, PostgreSQL event logging, and monitoring UI integration.",
+    details: [
+      "Inline HTTP @before_request inspection pipeline",
+      "Multi-signal regex scoring across 9 attack categories",
+      "API-key authentication and tenant isolation",
+      "PostgreSQL event persistence & SOC dashboard",
     ],
-    tech: ["Python", "Flask", "PostgreSQL", "React", "REST API"],
-    github: "https://github.com/ASHIQ-003/ai_security_system",
-    demo: null,
-    featured: false,
+    tech: ["Python", "Flask", "PostgreSQL", "Supabase", "REST APIs"],
+    demo: "https://aisecuritysystem.vercel.app/",
+    repo: "https://github.com/ASHIQ-003/ai_security_system",
+    imageSrc: "/AI Security SOC WAF-preview.png",
+  },
+  {
+    id: "ai-os",
+    title: "AI OS Interface",
+    category: "Frontend Engineering · Systems UI Experiment",
+    status: "Deployed Demo",
+    problem:
+      "Most AI tools trap structured workflows inside a single chat thread instead of giving users spatial, composable panels.",
+    description:
+      "A frontend and systems-interface experiment built with React, Vite, and Tailwind CSS exploring window-inspired panels, interactive workflows, and keyboard-first navigation. This is strictly a web interface experiment, not an actual operating system.",
+    contribution:
+      "Designed and built the composable frontend architecture, state transitions, and responsive layout.",
+    details: [
+      "Frontend-only systems-interface experiment",
+      "Composable React UI panels and transitions",
+      "Responsive layout deployed on Vercel",
+    ],
+    tech: ["React", "Vite", "Tailwind CSS", "JavaScript"],
+    demo: "https://ai-os-ui.vercel.app",
+    repo: "https://github.com/ASHIQ-003/ai-os",
+    imageSrc: "/ai-os-preview.png",
   },
 ];
 
-// ─────────────────────────────────────────────────────────────
-// EXPERIENCE / TIMELINE
-// ─────────────────────────────────────────────────────────────
+export const education = [
+  {
+    title: "B.Tech — Computer Science Engineering (AI & Data Science)",
+    period: "2024 – 2028",
+    detail: "Hindustan Institute of Technology and Science, Chennai",
+  },
+];
+
 export const experience = [
   {
-    id: "queuefree-founder",
-    role: "Founder & CTO",
-    company: "QueueFree Technologies Private Limited",
+    title: "Founder & CTO — QueueFree Technologies Private Limited",
     period: "2025 – Present",
-    description:
-      "Founded and built QueueFree from the ground up. Designed the system architecture, wrote backend APIs, built the patient and doctor-side interfaces, and deployed the platform. Leading all engineering and product decisions.",
-    tags: ["Founder", "Full-stack", "System Design", "Healthcare"],
+    detail:
+      "Founded QueueFree and lead architecture, backend APIs, frontend web app, database schema, and cloud deployment for a real-time hospital OPD queue management platform.",
   },
   {
-    id: "btech",
-    role: "B.Tech — Computer Science Engineering",
-    company: "AI & Data Science",
-    period: "2023 – 2027",
-    description:
-      "Undergraduate degree with a specialisation in Artificial Intelligence and Data Science. Working on machine learning research, systems engineering, and product development alongside coursework.",
-    tags: ["AI", "Data Science", "Machine Learning", "Software Engineering"],
+    title: "Independent Software & Applied ML Builder",
+    period: "2025 – Present",
+    detail:
+      "Built TurbofanGuard (leakage-controlled C-MAPSS RUL estimation research), a Flask WAF & SOC monitor, and frontend systems experiments with emphasis on reproducibility and clean engineering.",
   },
 ];
 
-// ─────────────────────────────────────────────────────────────
-// CERTIFICATES
-// ─────────────────────────────────────────────────────────────
+export const buildingTowards = [
+  "QueueFree — strengthen core OPD clinic workflows and complete live pilot validation with clinics.",
+  "TurbofanGuard — finish and audit FD002 & FD004 multi-condition experiments before publishing final cross-dataset benchmarks.",
+  "Engineering craft — expand automated testing, reproducible experiment logging, and clean technical documentation.",
+];
+
 export const certificates = [
-  // ── Google ───────────────────────────────────────────────────
   {
-    id: "google-ai-essentials",
-    title: "Google AI Essentials",
-    issuer: "Google",
-    date: "Mar 2026",
-    credentialId: "google-ai-essentials",
-    category: "AI/ML",
-    verifyUrl: "https://www.coursera.org/account/accomplishments/verify/",
-  },
-  // ── Anthropic ────────────────────────────────────────────────
-  {
-    id: "anthropic-claude",
-    title: "Anthropic — Prompt Engineering with Claude",
+    id: "anthropic-bedrock",
+    title: "Claude in Amazon Bedrock",
     issuer: "Anthropic",
-    date: "Mar 2026",
-    credentialId: "anthropic-claude-cert",
+    date: "May 2026",
+    credentialId: "42ccbr5dvzbw",
     category: "AI/ML",
-    verifyUrl: "https://www.coursera.org/account/accomplishments/verify/",
+    verifyUrl: "https://www.credential.net/42ccbr5dvzbw",
   },
-  // ── Forage ───────────────────────────────────────────────────
   {
-    id: "forage-bcg",
-    title: "BCG — GenAI Job Simulation",
+    id: "anthropic-api",
+    title: "Building with the Claude API",
+    issuer: "Anthropic",
+    date: "May 2026",
+    credentialId: "wpoaijyhgyk3",
+    category: "AI/ML",
+    verifyUrl: "https://www.credential.net/wpoaijyhgyk3",
+  },
+  {
+    id: "google-adk",
+    title: "Engineer AI Agents with Agent Development Kit (ADK)",
+    issuer: "Google",
+    date: "Apr 2026",
+    credentialId: null,
+    category: "AI/ML",
+    verifyUrl: "https://www.cloudskillsboost.google/public_profiles/ashiq-rahman",
+  },
+  {
+    id: "google-cloud-eng",
+    title: "Google Cloud Engineering Certificate",
+    issuer: "Google",
+    date: "Apr 2026",
+    credentialId: null,
+    category: "Cloud",
+    verifyUrl: "https://www.cloudskillsboost.google/public_profiles/ashiq-rahman",
+  },
+  {
+    id: "google-terraform",
+    title: "Build Infrastructure with Terraform on Google Cloud",
+    issuer: "Google",
+    date: "Apr 2026",
+    credentialId: null,
+    category: "Cloud",
+    verifyUrl: "https://www.cloudskillsboost.google/public_profiles/ashiq-rahman",
+  },
+  {
+    id: "forage-cba",
+    title: "Commonwealth Bank — Tech Explorer Job Simulation",
     issuer: "Forage",
     date: "Apr 2026",
     credentialId: "ZfRDw9ryngrwMNpmT",
@@ -258,7 +376,7 @@ export const certificates = [
   },
   {
     id: "forage-deloitte",
-    title: "Deloitte — Data Analytics Job Simulation",
+    title: "Deloitte Australia — Data Analytics Job Simulation",
     issuer: "Forage",
     date: "Feb 2026",
     credentialId: "bTxMxJX8oqkXbJcBZ",
@@ -267,14 +385,13 @@ export const certificates = [
   },
   {
     id: "forage-mastercard",
-    title: "Mastercard — Advisors & Consulting Job Simulation",
+    title: "Mastercard — Advisors & Consulting Services Job Simulation",
     issuer: "Forage",
     date: "Feb 2026",
     credentialId: "Czgeg2DwdndLthoKj",
     category: "Data",
     verifyUrl: "https://www.theforage.com/certificates/Czgeg2DwdndLthoKj",
   },
-  // ── Coursera ─────────────────────────────────────────────────
   {
     id: "coursera-genai-health",
     title: "Introduction to Generative AI in Healthcare",
@@ -293,7 +410,6 @@ export const certificates = [
     category: "Other",
     verifyUrl: "https://www.coursera.org/account/accomplishments/verify/PY3IMEWOT51I",
   },
-  // ── United Latino Students Association ───────────────────────
   {
     id: "ulsa-genai-healthcare",
     title: "GenAI for Healthcare: Transforming Personalized Care",
@@ -348,7 +464,6 @@ export const certificates = [
     category: "AI/ML",
     verifyUrl: "https://www.coursera.org/account/accomplishments/verify/YRT0L9TD0I5C",
   },
-  // ── Canva ─────────────────────────────────────────────────────
   {
     id: "canva-essentials",
     title: "Canva Essentials",
@@ -358,7 +473,6 @@ export const certificates = [
     category: "Other",
     verifyUrl: "https://www.canva.com/certifications/verify/4e433b",
   },
-  // ── HP LIFE ───────────────────────────────────────────────────
   {
     id: "hplife-critical-thinking",
     title: "Critical Thinking in the AI Era",
@@ -380,13 +494,11 @@ export const certificates = [
 ];
 
 export const navLinks = [
-  { href: "#about", label: "About", id: "about" },
-  { href: "#impact", label: "Impact", id: "impact" },
-  { href: "#stack", label: "Stack", id: "stack" },
   { href: "#startup", label: "QueueFree", id: "startup" },
-  { href: "#projects", label: "Projects", id: "projects" },
-  { href: "#certificates", label: "Certs", id: "certificates" },
-  { href: "#experience", label: "Timeline", id: "experience" },
+  { href: "#projects", label: "Work & ML", id: "projects" },
+  { href: "#about", label: "About", id: "about" },
+  { href: "#stack", label: "Capabilities", id: "stack" },
+  { href: "#experience", label: "Journey", id: "experience" },
   { href: "#contact", label: "Contact", id: "contact" },
 ];
 
