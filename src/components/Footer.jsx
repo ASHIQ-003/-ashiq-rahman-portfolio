@@ -13,28 +13,37 @@ export default function Footer() {
       <div className="mx-auto flex max-w-6xl flex-col items-center gap-8 px-4 sm:px-6 md:flex-row md:justify-between">
         <div className="text-center md:text-left">
           <div className="flex items-center justify-center gap-3 md:justify-start">
-            <img src="/queuefree-logo.png" alt="QueueFree" className="h-8 w-auto object-contain" />
+            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-brand text-xs font-bold text-brand-fg">
+              AR
+            </span>
+            <span className="font-display text-lg font-semibold tracking-tight text-ink">
+              Ashiq Rahman
+            </span>
           </div>
-          <p className="mt-2 text-sm text-ink-muted">© {new Date().getFullYear()} Ashiq Rahman · Founder & CTO @ QueueFree</p>
+          <p className="mt-3 text-sm text-ink-muted">
+            Founder & CTO · Software & ML Builder · {site.location}
+          </p>
         </div>
         <nav aria-label="Footer" className="flex flex-wrap justify-center gap-x-6 gap-y-2">
-          {links.map((l) => (
+          {links.map((link) => (
             <a
-              key={l.label}
-              href={l.href}
-              target={l.href.startsWith("mailto") ? undefined : "_blank"}
-              rel={l.href.startsWith("mailto") ? undefined : "noreferrer"}
+              key={link.label}
+              href={link.href}
+              target={link.href.startsWith("mailto:") ? undefined : "_blank"}
+              rel={link.href.startsWith("mailto:") ? undefined : "noreferrer"}
               className="text-sm font-semibold text-ink-muted transition-colors hover:text-brand"
             >
-              {l.label}
+              {link.label}
             </a>
           ))}
         </nav>
       </div>
-      <p className="mt-8 text-center text-xs font-medium text-ink-muted">
-        Founder operating page · Built with React & Tailwind · Deployed on Vercel.
+      <p className="mx-auto mt-8 max-w-6xl px-4 text-center text-xs leading-relaxed text-ink-muted sm:px-6">
+        Built with React and Tailwind CSS. The projects and results shown here reflect their current development stage.
       </p>
-      <p className="mt-4 text-center text-xs text-ink-muted/80">© 2026 Ashiq Rahman · QueueFree. All rights reserved.</p>
+      <p className="mt-3 text-center text-xs text-ink-muted/80">
+        © {new Date().getFullYear()} Ashiq Rahman. All rights reserved.
+      </p>
     </footer>
   );
 }
